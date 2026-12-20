@@ -116,6 +116,26 @@
     .contact .link{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:130px;padding:24px 28px;border-radius:20px;border:1px solid var(--card-border);background:var(--card)}
     .icon-circle{width:64px;height:64px;border-radius:999px;background:linear-gradient(135deg,var(--accent),var(--primary));color:#0f172a;display:inline-flex;align-items:center;justify-content:center;box-shadow:var(--glow)}
     footer{padding:40px 0 80px;color:var(--muted);text-align:center;border-top:1px solid var(--card-border);background:rgba(15,23,42,.9)}
+    section{scroll-margin-top:64px}
+    .studies{margin-bottom:64px;grid-template-columns:repeat(2,minmax(0,1fr))}
+    .research{display:flex;flex-direction:column}
+    .research .field{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700}
+    .research h3{font-size:24px;margin:10px 0 4px}
+    .research strong{color:var(--muted);font-size:14px}
+    .research p{color:var(--muted);margin:16px 0 24px}
+    .research div{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:auto;border-top:1px solid var(--border);padding-top:16px}
+    .research a{color:var(--accent);font-weight:600}
+    .research a:hover,.research a:focus-visible{text-decoration:underline}
+    @media(max-width:950px){.projects-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.contact{grid-template-columns:1fr}.nav a{padding:8px}}
+    @media(max-width:760px){
+      .projects-grid,.about-grid,.edu-item,.contact{grid-template-columns:1fr}
+      .section-title,.cta{flex-wrap:wrap;gap:12px}
+      .hero h1{font-size:40px}.section-title h2{font-size:28px}
+      .nav .hide-mobile{display:flex;font-size:14px}.nav nav a:not([href="#projects"]):not([href="#contact"]){display:none}
+      .edu-date{justify-self:start;margin-top:16px}.contact .link{overflow-wrap:anywhere;min-width:0;padding:16px}
+      .section-card{padding:20px}section{padding:32px 0}
+    }
+    @media(prefers-reduced-motion:reduce){*,body::before,body::after{animation:none!important;transition:none!important}.fish-container{display:none}}
   </style>
 </head>
 <body class="theme-ocean">
@@ -141,7 +161,7 @@
       <div class="container">
         <div class="badge"><i></i><span>Software Engineering Student</span></div>
         <h1>Mert Koçyiğit</h1>
-        <p>Software Engineering student at Izmir University of Economics. I work on systematic trading and ML-based strategy development; I build algorithmic strategies with Python and Pine Script, validate them via backtesting/Monte Carlo, and automate live execution with Kelly-criterion position sizing.</p>
+        <p>I study software engineering at İzmir University of Economics. I use Python to explore public data, build reliable datasets and evaluate machine learning models. My other interests include systematic trading and simulation.</p>
         <div class="cta">
           <a class="btn primary" href="#projects">View Projects</a>
           <a class="btn" href="#contact">Get in Touch</a>
@@ -161,6 +181,7 @@
           <div class="section-card about-block">
             <h3>Summary</h3>
             <ul>
+              <li>Study data quality and statistical patterns with pandas, Polars and NumPy. Package repeatable analyses with automated checks.</li>
               <li>Design and ship <strong>systematic trading</strong> strategies in <strong>Python</strong> & <strong>Pine Script</strong> (MT5/Binance) with clean, modular architectures and reusable components.</li>
               <li>Build full research→production pipeline: data ingestion, feature engineering, <strong>backtesting</strong>, <strong>walk-forward</strong> validation, <strong>Monte Carlo</strong> risk, and live execution with <strong>Kelly-criterion</strong> position sizing.</li>
               <li>Implemented multiple strategies (e.g., <em>Bot718</em>, <em>Venom</em>) using session-bias, BPR/FVG liquidity concepts, ATR-based dynamic stops, configurable <em>TSL</em> variants, and multi-symbol orchestration.</li>
@@ -212,9 +233,52 @@
     <section id="projects">
       <div class="container">
         <div class="section-title">
-          <h2>Projects (5)</h2>
-          <a class="btn" href="#contact">Reach out for collaboration</a>
+          <h2>Data &amp; machine learning</h2>
+          <a class="btn" href="https://github.com/MertKocyigit">GitHub ↗</a>
         </div>
+        <div class="projects-grid studies">
+          <article class="section-card research">
+            <span class="field">Exploratory analysis</span>
+            <h3>İzmir traffic incidents</h3>
+            <strong>23,776 records</strong>
+            <p>Which hours see the most incidents? The busiest two-hour window started at 16:00. Missing intervention times limit comparisons across years.</p>
+            <div><a href="https://github.com/MertKocyigit/eda-izmir-traffic-incidents/blob/main/reports/executive_summary.md">Read the findings →</a>
+            <a href="https://github.com/MertKocyigit/eda-izmir-traffic-incidents">Code</a></div>
+          </article>
+          <article class="section-card research">
+            <span class="field">Data engineering</span>
+            <h3>Data Cleaning Toolkit</h3>
+            <strong>8 of 16 orders flagged</strong>
+            <p>A YAML contract routes invalid orders to quarantine. The audit log shows which checks failed and why the rows need review.</p>
+            <div><a href="https://github.com/MertKocyigit/data-cleaning-toolkit/blob/main/reports/demo/report.md">Inspect the audit →</a>
+            <a href="https://github.com/MertKocyigit/data-cleaning-toolkit">Code</a></div>
+          </article>
+          <article class="section-card research">
+            <span class="field">Data quality</span>
+            <h3>German ML programmes</h3>
+            <strong>16 synthetic programmes</strong>
+            <p>An offline pipeline tracks evidence and conflicts for each programme. The live adapter stays disabled without written permission.</p>
+            <div><a href="https://github.com/MertKocyigit/germany-ml-masters-dataset/blob/main/docs/methodology.md">Explore the pipeline →</a>
+            <a href="https://github.com/MertKocyigit/germany-ml-masters-dataset">Code</a></div>
+          </article>
+          <article class="section-card research">
+            <span class="field">Performance</span>
+            <h3>Pandas vs Polars</h3>
+            <strong>5 analytics workloads</strong>
+            <p>Compare CSV loading, filtering, aggregation, joins and window ranking across pandas and both Polars execution modes.</p>
+            <div><a href="https://github.com/MertKocyigit/pandas-vs-polars/blob/main/docs/decision-guide.md">Compare runtimes →</a>
+            <a href="https://github.com/MertKocyigit/pandas-vs-polars">Code</a></div>
+          </article>
+          <article class="section-card research">
+            <span class="field">Statistics</span>
+            <h3>Probability simulations</h3>
+            <strong>100,000 trials</strong>
+            <p>In a Monty Hall simulation, switching doors won 66.45% of the time. Explore how repeated sampling changes a distribution.</p>
+            <div><a href="https://github.com/MertKocyigit/stats-simulations/blob/main/artifacts/summary.json">Check the results →</a>
+            <a href="https://github.com/MertKocyigit/stats-simulations">Code</a></div>
+          </article>
+        </div>
+        <div class="section-title"><h2>Trading &amp; software</h2></div>
         <div class="projects-grid">
           <article class="section-card project">
             <div class="thumb" data-project-name="🌊 Bot718 BTC/USD Chart">
