@@ -1,5 +1,7 @@
 # House Prices | Ridge vs Gradient Boosting
 
+[Open the public Kaggle Notebook](https://www.kaggle.com/code/mertkoyiit2003/house-prices-ridge-vs-gradient-boosting) · [View the competition](https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques)
+
 The 300-tree model scored **0.12854 on Kaggle** on its first and only submission. On the 1,460 training homes, its five-fold log RMSE was **0.131382**, down 14.2% from the first Ridge model. The 1,459 competition test homes played no part in choosing the model.
 
 ## What changed the predictions?
@@ -26,4 +28,8 @@ The largest gain after fitting Ridge came from combining the basement and two ab
 
 The local run used five shuffled folds of 292 homes with seed 1729. Each model learned imputation, scaling and encodings using only the training split. The final comparison pooled each home's single held-out prediction. Model selection used these scores, so the local estimates may be optimistic.
 
-The Kaggle score comes from a separate evaluation on the competition test homes. The returned submission file matched the original byte for byte. These results came from local execution on the [official competition files](https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques/data) and the [Kaggle competition](https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques). Lower log RMSE is better.
+The Kaggle score comes from a separate evaluation on the competition test homes. The returned submission file matched the original byte for byte. Lower log RMSE is better.
+
+## Why a rerun can select 240 trees
+
+E4 had the lowest pooled error in both environments. Our rule prefers fewer trees when the relative increase in error is strictly below 0.5%. The 240-tree model missed that cutoff by a tiny margin locally (0.500063% higher error). On a Kaggle rerun the gap was about 0.499%, so the same rule preferred 240 trees. Only the original 300-tree model received a leaderboard score.
