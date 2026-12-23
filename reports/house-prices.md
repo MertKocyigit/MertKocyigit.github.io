@@ -1,6 +1,6 @@
 # House Prices | Ridge vs Gradient Boosting
 
-[Open the public Kaggle Notebook](https://www.kaggle.com/code/mertkoyiit2003/house-prices-ridge-vs-gradient-boosting) · [View the competition](https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques)
+[Open the public Kaggle Notebook](https://www.kaggle.com/code/mertkoyiit2003/house-prices-ridge-vs-gradient-boosting) · [View the code on GitHub](https://github.com/MertKocyigit/kaggle-house-prices) · [View the competition](https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques)
 
 The 300-tree model scored **0.12854 on Kaggle** on its first and only submission. On the 1,460 training homes, its five-fold log RMSE was **0.131382**, down 14.2% from the first Ridge model. The 1,459 competition test homes played no part in choosing the model.
 
